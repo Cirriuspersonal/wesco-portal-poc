@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule — WESCO Customer Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <!-- ─── Top Header ──────────────────────────────────────────────── -->
+  <header class="top-header">
+    <div class="header-logo">
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+      <svg height="28" viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="24" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26" fill="white" letter-spacing="-0.5">WESCO</text>
+      </svg>
+      <div class="logo-divider"></div>
+      <span class="portal-label">Customer Portal</span>
+    </div>
+    <div class="header-right">
+      <button class="header-icon-btn"><i class="fas fa-search"></i></button>
+      <button class="header-icon-btn"><i class="fas fa-bell"></i><span class="notification-badge">3</span></button>
+      <div class="header-user">
+        <div class="user-avatar">SM</div>
+        <div class="user-info">
+          <span class="user-name">Sarah Mitchell</span>
+          <span class="user-role">VP Facilities</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Sidebar ─────────────────────────────────────────────────── -->
+  <nav class="sidebar">
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="projects.html" class="sidebar-link"><i class="fas fa-folder-open"></i> Projects</a>
+      <a href="schedule.html" class="sidebar-link active"><i class="fas fa-calendar-alt"></i> Schedule</a>
+      <a href="reports.html" class="sidebar-link"><i class="fas fa-chart-bar"></i> Reports</a>
+      <a href="communications.html" class="sidebar-link"><i class="fas fa-comments"></i> Communications <span class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">2</span></a>
+      <div class="sidebar-section-label">Quick Links</div>
+      <a href="#" class="sidebar-link"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+      <a href="#" class="sidebar-link"><i class="fas fa-file-alt"></i> Documents</a>
+      <a href="#" class="sidebar-link"><i class="fas fa-headset"></i> Support</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="#" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+      <a href="index.html" class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+    </div>
+  </nav>
+
+  <!-- ─── Main Content ────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a>
+        <i class="fas fa-chevron-right text-xs"></i>
+        <span>Schedule & Milestones</span>
+      </div>
+      <div class="flex items-start justify-between flex-wrap gap-4">
+        <div>
+          <h1>Schedule & Milestones</h1>
+          <p>Project timeline and milestone tracking across all operations</p>
+        </div>
+        <div class="flex gap-3">
+          <button class="btn btn-outline btn-sm" data-action="export"><i class="fas fa-download"></i> Export Schedule</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-6">
+      <div class="filter-bar">
+        <select class="filter-select" id="gantt-filter">
+          <option value="all">All Operations</option>
+          <option value="in progress">In Progress</option>
+          <option value="planning">Planning</option>
+          <option value="complete">Complete</option>
+        </select>
+        <div class="flex items-center gap-3 ml-auto text-sm">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#004684] inline-block"></span> In Progress</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#f59e0b] inline-block"></span> Planning</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#00AA13] inline-block"></span> Complete</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gantt Chart -->
+    <div class="card mb-6">
+      <div class="card-header">
+        <span class="card-title">Project Timeline</span>
+      </div>
+      <div class="gantt-container">
+        <!-- Month Headers -->
+        <div class="flex">
+          <div class="gantt-label font-bold text-xs text-[#6b7280] uppercase tracking-wider border-b-2 border-gray-200 py-2">Operation</div>
+          <div class="flex-1 flex">
+            <div class="gantt-month" style="flex:1">Oct</div>
+            <div class="gantt-month" style="flex:1">Nov</div>
+            <div class="gantt-month" style="flex:1">Dec</div>
+            <div class="gantt-month" style="flex:1">Jan</div>
+            <div class="gantt-month" style="flex:1">Feb</div>
+            <div class="gantt-month" style="flex:1">Mar</div>
+            <div class="gantt-month" style="flex:1">Apr</div>
+            <div class="gantt-month" style="flex:1">May</div>
+            <div class="gantt-month" style="flex:1">Jun</div>
+            <div class="gantt-month" style="flex:1">Jul</div>
+            <div class="gantt-month" style="flex:1">Aug</div>
+            <div class="gantt-month" style="flex:1">Sep</div>
+            <div class="gantt-month" style="flex:1">Oct</div>
+            <div class="gantt-month" style="flex:1">Nov</div>
+            <div class="gantt-month" style="flex:1">Dec</div>
+          </div>
+        </div>
+
+        <!-- Gantt Rows (populated by JS) -->
+        <div id="gantt-body"></div>
+      </div>
+    </div>
+
+    <!-- Milestones List -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Upcoming Milestones</span>
+        <span class="text-sm text-[#6b7280]" id="milestone-count"></span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Operation</th>
+              <th>Region</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="milestone-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agentforce.js"></script>
+  <script>
+    // ─── Gantt Chart ──────────────────────────────────────────────────
+    const ganttBody = document.getElementById('gantt-body');
+    const timelineStart = new Date('2025-10-01');
+    const timelineEnd = new Date('2026-12-31');
+    const totalDays = (timelineEnd - timelineStart) / 86400000;
+
+    // Current date marker
+    const today = new Date('2026-03-06');
+    const todayPct = ((today - timelineStart) / 86400000) / totalDays * 100;
+
+    WESCO_DATA.operations.forEach(op => {
+      const start = new Date(op.startDate);
+      const end = new Date(op.endDate);
+      const leftPct = Math.max(0, ((start - timelineStart) / 86400000) / totalDays * 100);
+      const widthPct = Math.max(2, ((end - start) / 86400000) / totalDays * 100);
+
+      const barClass = op.status === 'Complete' ? 'complete' : op.status === 'Planning' ? 'planning' : 'in-progress';
+
+      ganttBody.innerHTML += `
+        <div class="gantt-row gantt-data-row" data-status="${op.status.toLowerCase()}">
+          <div class="gantt-label">
+            <a href="project-detail.html?id=${op.id}" class="text-[#004684] hover:underline font-medium">${op.region}</a>
+            <div class="text-xs text-[#6b7280]">${op.type} &bull; ${op.percentComplete}%</div>
+          </div>
+          <div class="gantt-bar-area">
+            <div class="gantt-bar ${barClass}" style="left: ${leftPct}%; width: ${widthPct}%;">${op.percentComplete}%</div>
+          </div>
+        </div>
+      `;
+    });
+
+    // Add today marker
+    const todayLine = document.createElement('div');
+    todayLine.style.cssText = `position: absolute; top: 0; bottom: 0; width: 2px; background: #ef4444; z-index: 10; left: calc(280px + ${todayPct}% * (100% - 280px) / 100);`;
+
+    // ─── Gantt Filter ───────────────────────────────────────────────
+    document.getElementById('gantt-filter').addEventListener('change', function() {
+      const val = this.value.toLowerCase();
+      document.querySelectorAll('.gantt-data-row').forEach(row => {
+        if (val === 'all') {
+          row.style.display = '';
+        } else {
+          row.style.display = row.dataset.status === val ? '' : 'none';
+        }
+      });
+    });
+
+    // ─── Milestones Table ───────────────────────────────────────────
+    const milestones = [...WESCO_DATA.milestones].sort((a, b) => new Date(a.date) - new Date(b.date));
+    const milestoneBody = document.getElementById('milestone-body');
+    const upcoming = milestones.filter(m => m.status !== 'Complete');
+
+    document.getElementById('milestone-count').textContent = `${upcoming.length} upcoming`;
+
+    milestones.forEach(ms => {
+      const op = getOperationById(ms.operationId);
+      const sc = getStatusColor(ms.status);
+      const isPast = new Date(ms.date) < today && ms.status !== 'Complete';
+
+      milestoneBody.innerHTML += `
+        <tr class="${isPast ? 'bg-red-50' : ''}">
+          <td class="font-medium">${ms.name}</td>
+          <td><a href="project-detail.html?id=${ms.operationId}" class="text-[#004684] hover:underline">${op ? op.name : ms.operationId}</a></td>
+          <td>${op ? op.region : ''}</td>
+          <td class="${isPast ? 'text-red-600 font-semibold' : ''}">${formatDate(ms.date)}</td>
+          <td><span class="status-pill ${sc}">${ms.status}</span></td>
+        </tr>
+      `;
+    });
+  </script>
+</body>
+</html>

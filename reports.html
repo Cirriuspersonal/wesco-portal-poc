@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — WESCO Customer Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <!-- ─── Top Header ──────────────────────────────────────────────── -->
+  <header class="top-header">
+    <div class="header-logo">
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+      <svg height="28" viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="24" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26" fill="white" letter-spacing="-0.5">WESCO</text>
+      </svg>
+      <div class="logo-divider"></div>
+      <span class="portal-label">Customer Portal</span>
+    </div>
+    <div class="header-right">
+      <button class="header-icon-btn"><i class="fas fa-search"></i></button>
+      <button class="header-icon-btn"><i class="fas fa-bell"></i><span class="notification-badge">3</span></button>
+      <div class="header-user">
+        <div class="user-avatar">SM</div>
+        <div class="user-info">
+          <span class="user-name">Sarah Mitchell</span>
+          <span class="user-role">VP Facilities</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Sidebar ─────────────────────────────────────────────────── -->
+  <nav class="sidebar">
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="projects.html" class="sidebar-link"><i class="fas fa-folder-open"></i> Projects</a>
+      <a href="schedule.html" class="sidebar-link"><i class="fas fa-calendar-alt"></i> Schedule</a>
+      <a href="reports.html" class="sidebar-link active"><i class="fas fa-chart-bar"></i> Reports</a>
+      <a href="communications.html" class="sidebar-link"><i class="fas fa-comments"></i> Communications <span class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">2</span></a>
+      <div class="sidebar-section-label">Quick Links</div>
+      <a href="#" class="sidebar-link"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+      <a href="#" class="sidebar-link"><i class="fas fa-file-alt"></i> Documents</a>
+      <a href="#" class="sidebar-link"><i class="fas fa-headset"></i> Support</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="#" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+      <a href="index.html" class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+    </div>
+  </nav>
+
+  <!-- ─── Main Content ────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="breadcrumb">
+        <a href="dashboard.html">Dashboard</a>
+        <i class="fas fa-chevron-right text-xs"></i>
+        <span>Reports & Analytics</span>
+      </div>
+      <div class="flex items-start justify-between flex-wrap gap-4">
+        <div>
+          <h1>Reports & Analytics</h1>
+          <p>Program analytics, financial summaries, and performance dashboards</p>
+        </div>
+        <div class="flex gap-3">
+          <select class="filter-select">
+            <option>All Time</option>
+            <option>This Quarter</option>
+            <option>This Month</option>
+            <option>Last 30 Days</option>
+          </select>
+          <button class="btn btn-primary btn-sm" data-action="export"><i class="fas fa-download"></i> Export All</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary KPIs -->
+    <div class="kpi-grid mb-6">
+      <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fas fa-dollar-sign"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Total Program Budget</div>
+          <div class="kpi-value text-xl">$8.69M</div>
+          <div class="kpi-change positive">8 operations</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fas fa-chart-pie"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Total Incurred</div>
+          <div class="kpi-value text-xl">$4.82M</div>
+          <div class="kpi-change">55% of budget</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon amber"><i class="fas fa-hard-hat"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Fixtures Installed</div>
+          <div class="kpi-value text-xl">3,121</div>
+          <div class="kpi-change">of 6,530 planned</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon purple"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Sites Complete</div>
+          <div class="kpi-value text-xl">39 / 85</div>
+          <div class="kpi-change positive">46% complete</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Monthly Spend Trend</span>
+          <button class="btn btn-ghost btn-sm" data-action="export"><i class="fas fa-download"></i></button>
+        </div>
+        <div class="chart-container" style="height: 300px;">
+          <canvas id="spendTrendChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Installation Progress by Region</span>
+          <button class="btn btn-ghost btn-sm" data-action="export"><i class="fas fa-download"></i></button>
+        </div>
+        <div class="chart-container" style="height: 300px;">
+          <canvas id="installChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Work Order Status</span>
+        </div>
+        <div class="chart-container" style="height: 250px;">
+          <canvas id="woDonut"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Invoice Summary</span>
+        </div>
+        <div class="chart-container" style="height: 250px;">
+          <canvas id="invoiceDonut"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Site Completion</span>
+        </div>
+        <div class="chart-container" style="height: 250px;">
+          <canvas id="siteChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regional Summary Table -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Regional Performance Summary</span>
+        <button class="btn btn-outline btn-sm" data-action="export"><i class="fas fa-file-excel"></i> Export CSV</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Operation</th>
+              <th>Status</th>
+              <th class="text-center">Progress</th>
+              <th class="text-right">Budget</th>
+              <th class="text-right">Incurred</th>
+              <th class="text-center">Sites</th>
+              <th class="text-center">Installed</th>
+            </tr>
+          </thead>
+          <tbody id="summary-body">
+            <!-- Populated by JS -->
+          </tbody>
+          <tfoot id="summary-footer">
+            <!-- Populated by JS -->
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- Downloadable Reports -->
+    <div class="card mt-6">
+      <div class="card-header">
+        <span class="card-title">Available Reports</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="flex items-center gap-3 p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition cursor-pointer" data-action="download">
+          <i class="fas fa-file-pdf text-red-500 text-2xl"></i>
+          <div>
+            <div class="font-semibold text-sm">Executive Summary Report</div>
+            <div class="text-xs text-[#6b7280]">Program overview, KPIs, highlights</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition cursor-pointer" data-action="download">
+          <i class="fas fa-file-excel text-green-600 text-2xl"></i>
+          <div>
+            <div class="font-semibold text-sm">Financial Detail Report</div>
+            <div class="text-xs text-[#6b7280]">Budget, incurred, encumbered by operation</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition cursor-pointer" data-action="download">
+          <i class="fas fa-file-pdf text-red-500 text-2xl"></i>
+          <div>
+            <div class="font-semibold text-sm">Installation Progress Report</div>
+            <div class="text-xs text-[#6b7280]">PMO data, fixture counts, site status</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition cursor-pointer" data-action="download">
+          <i class="fas fa-file-pdf text-red-500 text-2xl"></i>
+          <div>
+            <div class="font-semibold text-sm">Schedule & Milestones Report</div>
+            <div class="text-xs text-[#6b7280]">Timeline, milestone status, delays</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition cursor-pointer" data-action="download">
+          <i class="fas fa-file-excel text-green-600 text-2xl"></i>
+          <div>
+            <div class="font-semibold text-sm">Work Order Export</div>
+            <div class="text-xs text-[#6b7280]">All WOs with status, priority, dates</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition cursor-pointer" data-action="download">
+          <i class="fas fa-file-pdf text-red-500 text-2xl"></i>
+          <div>
+            <div class="font-semibold text-sm">Energy Savings Analysis</div>
+            <div class="text-xs text-[#6b7280]">Projected vs actual energy reduction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agentforce.js"></script>
+  <script>
+    // Initialize all charts
+    createSpendTrendChart('spendTrendChart');
+    createInstallProgressChart('installChart');
+    createWorkOrderDonut('woDonut');
+    createInvoiceChart('invoiceDonut');
+    createSiteCompletionChart('siteChart');
+
+    // ─── Regional Summary Table ─────────────────────────────────────
+    const summaryBody = document.getElementById('summary-body');
+    let totals = { budget: 0, incurred: 0, sites: 0, completedSites: 0, installed: 0, expected: 0 };
+
+    WESCO_DATA.operations.forEach(op => {
+      totals.budget += op.budget;
+      totals.incurred += op.incurred;
+      totals.sites += op.siteCount;
+      totals.completedSites += op.completedSites;
+      totals.installed += op.totalInstalledQty;
+      totals.expected += op.totalExpectedQty;
+
+      const sc = getStatusColor(op.status);
+      const progressColor = op.percentComplete >= 80 ? 'green' : op.percentComplete >= 50 ? '' : 'amber';
+
+      summaryBody.innerHTML += `
+        <tr>
+          <td class="font-semibold">${op.region}</td>
+          <td><a href="project-detail.html?id=${op.id}" class="text-[#004684] hover:underline">${op.operationNumber}</a></td>
+          <td><span class="status-pill ${sc}">${op.status}</span></td>
+          <td class="text-center">
+            <div class="flex items-center gap-2">
+              <div class="progress-bar flex-1"><div class="progress-fill ${progressColor}" style="width:${op.percentComplete}%"></div></div>
+              <span class="text-xs font-bold w-8">${op.percentComplete}%</span>
+            </div>
+          </td>
+          <td class="text-right">${formatCurrency(op.budget)}</td>
+          <td class="text-right">${formatCurrency(op.incurred)}</td>
+          <td class="text-center">${op.completedSites}/${op.siteCount}</td>
+          <td class="text-center">${op.totalInstalledQty.toLocaleString()}/${op.totalExpectedQty.toLocaleString()}</td>
+        </tr>
+      `;
+    });
+
+    const overallPct = Math.round(totals.installed / totals.expected * 100);
+    document.getElementById('summary-footer').innerHTML = `
+      <tr class="bg-gray-50 font-bold text-sm">
+        <td colspan="2">Program Total</td>
+        <td></td>
+        <td class="text-center">${overallPct}%</td>
+        <td class="text-right">${formatCurrency(totals.budget)}</td>
+        <td class="text-right">${formatCurrency(totals.incurred)}</td>
+        <td class="text-center">${totals.completedSites}/${totals.sites}</td>
+        <td class="text-center">${totals.installed.toLocaleString()}/${totals.expected.toLocaleString()}</td>
+      </tr>
+    `;
+  </script>
+</body>
+</html>

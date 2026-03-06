@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — WESCO Customer Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <!-- ─── Top Header ──────────────────────────────────────────────── -->
+  <header class="top-header">
+    <div class="header-logo">
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+      <svg height="28" viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="24" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26" fill="white" letter-spacing="-0.5">WESCO</text>
+      </svg>
+      <div class="logo-divider"></div>
+      <span class="portal-label">Customer Portal</span>
+    </div>
+    <div class="header-right">
+      <button class="header-icon-btn" title="Search">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="header-icon-btn notif-toggle" title="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="notification-badge">3</span>
+      </button>
+      <div class="header-user">
+        <div class="user-avatar">SM</div>
+        <div class="user-info">
+          <span class="user-name">Sarah Mitchell</span>
+          <span class="user-role">VP Facilities</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Sidebar ─────────────────────────────────────────────────── -->
+  <nav class="sidebar">
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link active">
+        <i class="fas fa-th-large"></i> Dashboard
+      </a>
+      <a href="projects.html" class="sidebar-link">
+        <i class="fas fa-folder-open"></i> Projects
+      </a>
+      <a href="schedule.html" class="sidebar-link">
+        <i class="fas fa-calendar-alt"></i> Schedule
+      </a>
+      <a href="reports.html" class="sidebar-link">
+        <i class="fas fa-chart-bar"></i> Reports
+      </a>
+      <a href="communications.html" class="sidebar-link">
+        <i class="fas fa-comments"></i> Communications
+        <span class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">2</span>
+      </a>
+
+      <div class="sidebar-section-label">Quick Links</div>
+      <a href="#" class="sidebar-link">
+        <i class="fas fa-file-invoice-dollar"></i> Invoices
+      </a>
+      <a href="#" class="sidebar-link">
+        <i class="fas fa-file-alt"></i> Documents
+      </a>
+      <a href="#" class="sidebar-link">
+        <i class="fas fa-headset"></i> Support
+      </a>
+
+      <div class="sidebar-section-label">Account</div>
+      <a href="#" class="sidebar-link">
+        <i class="fas fa-cog"></i> Settings
+      </a>
+      <a href="index.html" class="sidebar-link">
+        <i class="fas fa-sign-out-alt"></i> Sign Out
+      </a>
+    </div>
+  </nav>
+
+  <!-- ─── Main Content ────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h2>Welcome back, Sarah</h2>
+          <p>National Retail Corp — 2026 LED Retrofit Program | Last login: Today at 8:45 AM</p>
+        </div>
+        <div class="flex gap-3">
+          <a href="reports.html" class="btn btn-sm !bg-white/15 !text-white hover:!bg-white/25">
+            <i class="fas fa-download"></i> Export Report
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fas fa-project-diagram"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Active Projects</div>
+          <div class="kpi-value" data-count="8">8</div>
+          <div class="kpi-change positive"><i class="fas fa-arrow-up text-xs"></i> 2 new this quarter</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fas fa-clipboard-list"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Open Work Orders</div>
+          <div class="kpi-value" data-count="23">23</div>
+          <div class="kpi-change positive"><i class="fas fa-arrow-down text-xs"></i> 5 closed this week</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon amber"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Pending Invoices</div>
+          <div class="kpi-value" data-count="5">5</div>
+          <div class="kpi-change negative"><i class="fas fa-exclamation-circle text-xs"></i> 1 overdue</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon purple"><i class="fas fa-flag"></i></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Upcoming Milestones</div>
+          <div class="kpi-value" data-count="12">12</div>
+          <div class="kpi-change"><span class="text-[#6b7280]">Next: Apr 15</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+
+      <!-- Project Status Donut -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Project Status</span>
+          <a href="projects.html" class="text-sm text-[#004684] font-semibold hover:underline">View All</a>
+        </div>
+        <div class="chart-container" style="height: 250px;">
+          <canvas id="statusDonut"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card lg:col-span-2">
+        <div class="card-header">
+          <span class="card-title">Recent Activity</span>
+          <button class="btn btn-ghost btn-sm">View All</button>
+        </div>
+        <div class="max-h-[280px] overflow-y-auto" id="activity-feed">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget Chart -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Budget vs. Spend by Region</span>
+        </div>
+        <div class="chart-container" style="height: 280px;">
+          <canvas id="budgetChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Completion by Region</span>
+        </div>
+        <div class="chart-container" style="height: 280px;">
+          <canvas id="completionChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Quick Actions</span>
+      </div>
+      <div class="quick-actions">
+        <a href="projects.html" class="quick-action-btn">
+          <i class="fas fa-folder-open"></i> View All Projects
+        </a>
+        <a href="communications.html" class="quick-action-btn">
+          <i class="fas fa-plus-circle"></i> Submit Request
+        </a>
+        <a href="reports.html" class="quick-action-btn">
+          <i class="fas fa-download"></i> Download Reports
+        </a>
+        <a href="schedule.html" class="quick-action-btn">
+          <i class="fas fa-calendar-alt"></i> View Schedule
+        </a>
+        <a href="communications.html" class="quick-action-btn">
+          <i class="fas fa-envelope"></i> Message PM
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agentforce.js"></script>
+  <script>
+    // Initialize charts
+    createProjectStatusDonut('statusDonut');
+    createBudgetChart('budgetChart');
+    createCompletionChart('completionChart');
+
+    // Populate activity feed
+    const feed = document.getElementById('activity-feed');
+    if (feed) {
+      WESCO_DATA.recentActivity.forEach(item => {
+        const iconClass = {
+          message: 'message', milestone: 'milestone', alert: 'alert',
+          workorder: 'workorder', invoice: 'invoice', update: 'update'
+        }[item.type] || 'update';
+
+        const iconName = {
+          message: 'fa-envelope', milestone: 'fa-flag', alert: 'fa-exclamation-triangle',
+          workorder: 'fa-clipboard-list', invoice: 'fa-file-invoice-dollar', update: 'fa-check-circle'
+        }[item.type] || 'fa-info-circle';
+
+        const timeAgo = getTimeAgo(new Date(item.date));
+
+        feed.innerHTML += `
+          <div class="activity-item">
+            <div class="activity-icon ${iconClass}">
+              <i class="fas ${iconName}"></i>
+            </div>
+            <div class="activity-text">${item.text}</div>
+            <div class="activity-time">${timeAgo}</div>
+          </div>
+        `;
+      });
+    }
+
+    function getTimeAgo(date) {
+      const now = new Date('2026-03-06T14:00:00');
+      const diff = now - date;
+      const hours = Math.floor(diff / 3600000);
+      const days = Math.floor(diff / 86400000);
+      if (hours < 1) return 'Just now';
+      if (hours < 24) return hours + 'h ago';
+      if (days < 7) return days + 'd ago';
+      return formatDate(date.toISOString());
+    }
+  </script>
+</body>
+</html>
